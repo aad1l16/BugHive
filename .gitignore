@@ -1,0 +1,9 @@
+*.exe
+*.out
+*.o
+data/*.bin
+data/*.log
+data/*.huff
+.vscode/
+.vs/
+bughive_server
