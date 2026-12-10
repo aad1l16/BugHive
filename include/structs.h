@@ -1,6 +1,12 @@
 #pragma once
 #include <cstdint>
 
+#if defined(__GNUC__) || defined(__clang__)
+    #define PACKED __attribute__((packed))
+#else
+    #define PACKED
+#endif
+
 #pragma pack(push, 1)
 
 struct FileHeader {
@@ -13,7 +19,7 @@ struct FileHeader {
     uint64_t ticket_offset;
     uint64_t comment_offset;
     uint8_t reserved[22];
-} __attribute__((packed));
+} PACKED;
 
 struct UserRecord {
     uint32_t user_id;
@@ -24,7 +30,7 @@ struct UserRecord {
     uint16_t tickets_in_window;
     uint64_t window_start;
     uint8_t reserved[21];
-} __attribute__((packed));
+} PACKED;
 
 struct TicketRecord {
     uint32_t ticket_id;
@@ -40,7 +46,7 @@ struct TicketRecord {
     uint64_t log_offset;
     uint32_t log_size;
     uint8_t reserved[18];
-} __attribute__((packed));
+} PACKED;
 
 struct CommentRecord {
     uint32_t comment_id;
@@ -49,7 +55,7 @@ struct CommentRecord {
     char body[228];
     uint64_t created_at;
     uint8_t reserved[8];
-} __attribute__((packed));
+} PACKED;
 
 struct LogEntry {
     uint64_t timestamp;
@@ -57,13 +63,13 @@ struct LogEntry {
     uint32_t actor_id;
     uint32_t target_id;
     char summary[47];
-} __attribute__((packed));
+} PACKED;
 
 struct IndexEntry {
     uint32_t id;
     uint64_t byte_offset;
     uint32_t byte_length;
-} __attribute__((packed));
+} PACKED;
 
 struct ConfigRecord {
     uint32_t tickets_per_window;
@@ -75,7 +81,7 @@ struct ConfigRecord {
     uint32_t history_checkpoint_sec;
     uint8_t board_locked;
     uint8_t reserved[38];
-} __attribute__((packed));
+} PACKED;
 
 #pragma pack(pop)
 
