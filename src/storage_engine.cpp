@@ -181,6 +181,8 @@ uint32_t StorageEngine::appendUser(UserRecord& user) {
     fs_io.write(reinterpret_cast<const char*>(&user), sizeof(UserRecord));
     fs_io.flush();
 
+    if (!fs_io.good()) return 0;
+
     header.user_count++;
 
     flushHeader();
@@ -236,6 +238,8 @@ uint32_t StorageEngine::appendTicket(TicketRecord& ticket) {
     fs_io.write(reinterpret_cast<const char*>(&ticket), sizeof(TicketRecord));
     fs_io.flush();
 
+    if (!fs_io.good()) return 0;
+
     header.ticket_count++;
 
     flushHeader();
@@ -280,6 +284,8 @@ uint32_t StorageEngine::appendComment(CommentRecord& comment) {
     fs_io.seekp(pos, std::ios::beg);
     fs_io.write(reinterpret_cast<const char*>(&comment), sizeof(CommentRecord));
     fs_io.flush();
+
+    if (!fs_io.good()) return 0;
 
     header.comment_count++;
 
