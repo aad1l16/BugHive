@@ -7,3 +7,4 @@ data/*.huff
 .vscode/
 .vs/
 bughive_server
+build/
