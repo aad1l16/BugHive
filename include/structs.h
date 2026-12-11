@@ -9,6 +9,9 @@
 
 #pragma pack(push, 1)
 
+enum UserStatus : uint8_t { USER_ACTIVE = 0, USER_DELETED = 1 };
+enum TicketStatus : uint8_t { TICKET_OPEN = 0, TICKET_IN_PROGRESS = 1, TICKET_RESOLVED = 2, TICKET_DELETED = 3 };
+
 struct FileHeader {
     char magic[4];
     uint16_t version;
@@ -26,10 +29,11 @@ struct UserRecord {
     char username[24];
     char password_hash[32];
     uint8_t is_admin;
+    uint8_t is_deleted;
     uint32_t bounty_score;
     uint16_t tickets_in_window;
     uint64_t window_start;
-    uint8_t reserved[21];
+    uint8_t reserved[20];
 } PACKED;
 
 struct TicketRecord {
