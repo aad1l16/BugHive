@@ -155,8 +155,12 @@ bool StorageEngine::resizeStorage(uint32_t new_max_users, uint64_t new_max_ticke
     }
 
     std::error_code ec;
-    fs::remove(main_path, ec);
     fs::rename(tmp_path, main_path, ec);
+    if (ec) {
+        ec.clear();
+        fs::remove(main_path, ec);
+        fs::rename(tmp_path, main_path, ec);
+    }
     return !ec;
 }
 
